@@ -1,4 +1,4 @@
-if [[ "$1"=="--help" ]];then
+if [[ "$1" == "--help" ]];then
         cat <<'KARTAL'
                      ___         ___
                    <(###\       /###)>
