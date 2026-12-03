@@ -28,6 +28,7 @@ KARTAL
     echo "  --help   Bu yardım ekranını gösterir"
     echo "  --icerik <arşiv.tar.gz>   Arşivdeki dosyaları listeler."
     echo "  --yedek-al <klasör> <arşiv.tar.gz>   Sıkıştırılmış yedek oluşturur."
+    echo "  --geri-yukle <arşiv.tar.gz> <hedef-klasör>   Yedeği yeni bir klasöre geri yükler."
     elif [[ "$1" == "--icerik" ]]; then
     if [[ -z "$2" ]]; then
         echo "Kullanım: bash cronback.sh --icerik <arşiv.tar.gz>" >&2
@@ -39,19 +40,16 @@ KARTAL
         echo "Kullanım: bash cronback.sh --yedek-al <mevcut-klasör> <arşiv.tar.gz>" >&2
         exit 1
     fi
-
     kaynak=$(realpath -e -- "$2") || exit 1
     hedef_dizin=$(realpath -e -- "$(dirname -- "$3")") || exit 1
     if [[ "$hedef_dizin" == "$kaynak" || "$hedef_dizin" == "${kaynak%/}/"* ]]; then
         echo "Yedeği kaynak klasörün dışında bir yere kaydet." >&2
         exit 1
     fi
-
     if [[ -e "$3" || -L "$3" ]]; then
         echo "Bu hedef zaten var: $3" >&2
         exit 1
     fi
-
     gecici=$(mktemp -- "$hedef_dizin/.cronback.XXXXXX") || exit 1
     trap 'rm -f -- "$gecici"' EXIT
     tar -czf "$gecici" -C "$(dirname -- "$kaynak")" -- "$(basename -- "$kaynak")" || exit 1
@@ -60,6 +58,32 @@ KARTAL
         echo "Yedek hedefe kaydedilemedi: $3" >&2
         exit 1
     fi
-
     echo "Yedek oluşturuldu: $3"
+    elif [[ "$1" == "--geri-yukle" ]]; then
+    if [[ -z "$2" || -z "$3" ]]; then
+        echo "Arşiv ve hedef klasör belirtilmeli." >&2
+        echo "Kullanım: bash cronback.sh --geri-yukle <arşiv.tar.gz> <hedef-klasör>" >&2
+        exit 1
+    fi
+    if [[ ! -f "$2" ]]; then
+        echo "Arşiv bulunamadı: $2" >&2
+        exit 1
+    fi
+    hedef_dizin=$(dirname -- "$3")
+    hedef="$hedef_dizin/$(basename -- "$3")"
+    if [[ -e "$hedef" || -L "$hedef" ]]; then
+        echo "Bu hedef zaten var: $3" >&2
+        exit 1
+    fi
+    gecici=$(mktemp -d -- "$hedef_dizin/.cronback.XXXXXX") || exit 1
+    trap 'rm -rf -- "$gecici"' EXIT
+    if ! tar -xzf - -C "$gecici" < "$2"; then
+        echo "Arşiv geri yüklenemedi: $2" >&2
+        exit 1
+    fi
+    if ! mv -nT -- "$gecici" "$hedef" || [[ -d "$gecici" ]]; then
+        echo "Yedek hedefe geri yüklenemedi: $3" >&2
+        exit 1
+    fi
+    echo "Yedek geri yüklendi: $3"
 fi
