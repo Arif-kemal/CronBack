@@ -45,6 +45,7 @@ KARTAL
     echo "  --rapor <dizin>   Yedek raporunu gösterir ve rapor.txt dosyasına kaydeder."
     echo "  --cron-ekle <dizin>   Her gün 09.00’da bu dizinde rapor oluşturur."
     echo "  --cron-kaldir   Otomatik raporu kaldırır."
+    echo "  --tui   Terminal menüsünü açar."
     log_yaz "Yardım" basarili "Yardım ekranı gösterildi."
 }
 
@@ -136,4 +137,14 @@ calistir() {
 }
 
 komutlari_kontrol_et date cat || exit 1
-calistir "$@"
+if [[ "${1:-}" == --tui ]]; then
+    if [[ $# -ne 1 ]]; then
+        log_yaz "Menü" hata "Menü seçeneğini tek başına kullanın."
+        exit 1
+    fi
+    komutlari_kontrol_et whiptail || exit 1
+    source "$proje_dizini/arayuz.sh" || exit 1
+    menu
+else
+    calistir "$@"
+fi
