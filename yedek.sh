@@ -49,6 +49,10 @@ yedekle() (
         log_yaz "Yedekleme" hata "Kaynak klasör açılamadı: $1"
         return 1
     fi
+    if [[ ! -r "$kaynak" || ! -x "$kaynak" ]]; then
+        log_yaz "Yedekleme" hata "Kaynak klasörü okuma izni yok: $kaynak"
+        return 1
+    fi
     kaynak_adi=$(basename -- "$kaynak")
     hedef="${2:-}"
     if [[ -z "$hedef" ]]; then
@@ -61,6 +65,10 @@ yedekle() (
     fi
     if ! hedef_dizin=$(realpath -e -- "$(dirname -- "$hedef")"); then
         log_yaz "Yedekleme" hata "Hedef klasör açılamadı: $hedef"
+        return 1
+    fi
+    if [[ ! -w "$hedef_dizin" || ! -x "$hedef_dizin" ]]; then
+        log_yaz "Yedekleme" hata "Hedef klasöre yazma izni yok: $hedef_dizin"
         return 1
     fi
     if [[ "$hedef_dizin" == "$kaynak" || "$hedef_dizin" == "${kaynak%/}/"* ]]; then
@@ -126,7 +134,7 @@ icerik_goster() {
         log_yaz "İçerik listeleme" hata "Kullanım: bash cronback.sh --icerik <arşiv.tar.gz>"
         return 1
     fi
-    if ! tar -tzf "$arsiv"; then
+    if [[ ! -f "$arsiv" || ! -r "$arsiv" ]] || ! tar -tzf - < "$arsiv"; then
         log_yaz "İçerik listeleme" hata "Arşiv içeriği listelenemedi: $arsiv"
         return 1
     fi
@@ -140,8 +148,8 @@ yedek_dogru_mu() {
         log_yaz "SHA-256 doğrulaması" hata "Kullanım: bash cronback.sh --dogrula <arşiv.tar.gz>"
         return 1
     fi
-    if [[ ! -f "$arsiv" ]]; then
-        log_yaz "SHA-256 doğrulaması" hata "Arşiv bulunamadı: $arsiv"
+    if [[ ! -f "$arsiv" || ! -r "$arsiv" ]]; then
+        log_yaz "SHA-256 doğrulaması" hata "Arşiv bulunamadı veya okunamadı: $arsiv"
         return 1
     fi
     ozet_dosyasi="$arsiv.sha256"
@@ -175,11 +183,15 @@ geri_yukle() (
         log_yaz "Geri yükleme" hata "Kullanım: bash cronback.sh --geri-yukle <arşiv.tar.gz> <hedef-klasör>"
         return 1
     fi
-    if [[ ! -f "$arsiv" ]]; then
-        log_yaz "Geri yükleme" hata "Arşiv bulunamadı: $arsiv"
+    if [[ ! -f "$arsiv" || ! -r "$arsiv" ]]; then
+        log_yaz "Geri yükleme" hata "Arşiv bulunamadı veya okunamadı: $arsiv"
         return 1
     fi
     hedef_dizin=$(dirname -- "$hedef")
+    if [[ ! -d "$hedef_dizin" || ! -w "$hedef_dizin" || ! -x "$hedef_dizin" ]]; then
+        log_yaz "Geri yükleme" hata "Hedef dizin yok veya yazma izni bulunmuyor: $hedef_dizin"
+        return 1
+    fi
     hedef_adi=$(basename -- "$hedef")
     hedef="$hedef_dizin/$hedef_adi"
     if [[ -e "$hedef" || -L "$hedef" ]]; then

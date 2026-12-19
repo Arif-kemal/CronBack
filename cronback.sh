@@ -1,6 +1,8 @@
 #!/bin/bash
 
-proje_dizini=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd) || exit 1
+betik=${BASH_SOURCE[0]}
+[[ "$betik" == */* ]] || betik="./$betik"
+proje_dizini=$(cd -- "${betik%/*}" && pwd) || exit 1
 source "$proje_dizini/yedek.sh" || exit 1
 source "$proje_dizini/rapor.sh" || exit 1
 
@@ -54,7 +56,8 @@ log_yaz() {
         printf '%s\n' "$mesaj" >&2
         mesaj="Hata: $mesaj"
     fi
-    if [[ -L cronback.log || ( -e cronback.log && ! -f cronback.log ) ]]; then
+    if [[ -L cronback.log || ( -e cronback.log && ( ! -f cronback.log || ! -w cronback.log ) ) ||
+          ( ! -e cronback.log && ! -w . ) ]]; then
         echo "Günlük dosyasına yazılamadı: cronback.log" >&2
         return 0
     fi
@@ -78,42 +81,59 @@ log_yaz() {
     return 0
 }
 
-case "${1:-}" in
-    --help)
+komutlari_kontrol_et() {
+    local komut
+    for komut in "$@"; do
+        if ! command -v "$komut" >/dev/null; then
+            log_yaz "Bağımlılık" hata "Gerekli komut bulunamadı: $komut"
+            return 1
+        fi
+    done
+}
+
+calistir() {
+    local secim="${1:-}"
+    if [[ $# -gt 0 ]]; then
         shift
-        yardim "$@"
-        ;;
-    --yedek-al)
-        shift
-        yedekle "$@"
-        ;;
-    --icerik)
-        shift
-        icerik_goster "$@"
-        ;;
-    --dogrula)
-        shift
-        yedek_dogru_mu "$@"
-        ;;
-    --geri-yukle)
-        shift
-        geri_yukle "$@"
-        ;;
-    --rapor)
-        shift
-        rapor_olustur "$@"
-        ;;
-    --cron-ekle|--cron-kaldir)
-        islem=${1#--cron-}
-        shift
-        cron_ayarla "$islem" "$@"
-        ;;
-    "")
-        log_yaz "Komut seçimi" hata "Komut belirtilmedi. Yardım için --help kullanın."
-        exit 1
-        ;;
-    *)
-        log_yaz "Komut seçimi" hata "Bilinmeyen komut: $1. Yardım için --help kullanın."
-        exit 1
-        ;;
-esac
+    fi
+    case "$secim" in
+        --help)
+            yardim "$@"
+            ;;
+        --yedek-al)
+            komutlari_kontrol_et tar gzip sha256sum realpath dirname basename mktemp mv rm mkdir || return 1
+            yedekle "$@"
+            ;;
+        --icerik)
+            komutlari_kontrol_et tar gzip || return 1
+            icerik_goster "$@"
+            ;;
+        --dogrula)
+            komutlari_kontrol_et sha256sum wc || return 1
+            yedek_dogru_mu "$@"
+            ;;
+        --geri-yukle)
+            komutlari_kontrol_et tar gzip dirname basename mktemp mv rm || return 1
+            geri_yukle "$@"
+            ;;
+        --rapor)
+            komutlari_kontrol_et df tail grep stat mktemp mv rm || return 1
+            rapor_olustur "$@"
+            ;;
+        --cron-ekle|--cron-kaldir)
+            komutlari_kontrol_et crontab realpath mktemp grep sed rm || return 1
+            cron_ayarla "${secim#--cron-}" "$@"
+            ;;
+        "")
+            log_yaz "Komut seçimi" hata "Komut belirtilmedi. Yardım için --help kullanın."
+            return 1
+            ;;
+        *)
+            log_yaz "Komut seçimi" hata "Bilinmeyen komut: $secim. Yardım için --help kullanın."
+            return 1
+            ;;
+    esac
+}
+
+komutlari_kontrol_et date cat || exit 1
+calistir "$@"
