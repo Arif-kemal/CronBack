@@ -1,21 +1,26 @@
 menu_sec() {
     if [[ "$kip" == --gui ]]; then
-        zenity --list --title="CronBack" --text="Bir işlem seçin" --width=400 --height=400 \
+        zenity --list --title="CronBack" --text="Bir işlem seçiniz" --width=400 --height=400 \
             --column="No" --column="İşlem" --print-column=1 "$@"
     else
-        whiptail --title "CronBack" --menu "Bir işlem seçin" 18 62 8 "$@" 3>&1 1>&2 2>&3
+        # whiptail seçimi hata çıkışına yazıyor, burada onu okuyoruz
+        whiptail --title "CronBack" --menu "Bir işlem seçiniz ki yapalım" 18 62 8 "$@" 3>&1 1>&2 2>&3
     fi
 }
 
 yol_iste() {
+    local soru="$1" tur="$2" yol="$PWD/"
+    if [[ "$tur" == hedef ]]; then
+        yol="$PWD/geri-yuklenen"
+    fi
     if [[ "$kip" == --tui ]]; then
-        whiptail --title "CronBack" --inputbox "$1" 10 70 "$PWD/" 3>&1 1>&2 2>&3
+        whiptail --title "CronBack" --inputbox "$soru" 10 70 "$yol" 3>&1 1>&2 2>&3
         return
     fi
-    case "$2" in
-        dizin) zenity --file-selection --directory --title="$1" ;;
-        dosya) zenity --file-selection --title="$1" ;;
-        hedef) zenity --entry --title="CronBack" --text="$1" --entry-text="$PWD/geri-yuklenen" ;;
+    case "$tur" in
+        klasor) zenity --file-selection --directory --title="$soru" ;;
+        dosya) zenity --file-selection --title="$soru" ;;
+        hedef) zenity --entry --title="CronBack" --text="$soru" --entry-text="$yol" ;;
     esac
 }
 
@@ -29,39 +34,39 @@ sonucu_goster() {
 
 menu() {
     local kip="$1" secim yol hedef sonuc
-    local -a islemler=(
-        1 "Yedek al"
-        2 "Arşiv içeriğini listele"
-        3 "Yedeği doğrula"
-        4 "Geri yükle"
-        5 "Rapor oluştur"
-        6 "Günlük rapor ekle"
-        7 "Günlük raporu kaldır"
-        8 "Çıkış"
+    local islemler=(
+        1 "yedekle"
+        2 "arşivde ne var"
+        3 "yedek doğru mu?"
+        4 "geri yükle"
+        5 "rapor oluştur"
+        6 "günlük rapor ekle"
+        7 "günlük raporu kaldır"
+        8 "çıkış"
     )
-    local -a komutlar=("" --yedek-al --icerik --dogrula --geri-yukle --rapor --cron-ekle --cron-kaldir)
-    local -a bilgiler
+    local komutlar=([1]=--yedek-al --icerik --dogrula --geri-yukle --rapor --cron-ekle --cron-kaldir)
+    local yollar
 
     while secim=$(menu_sec "${islemler[@]}"); do
-        bilgiler=()
         case "$secim" in
             1|5|6)
-                yol=$(yol_iste "Klasör seçin" dizin) || continue
-                bilgiler=("$yol")
+                yol=$(yol_iste "klasör seçin" klasor) || continue
+                yollar=("$yol")
                 ;;
             2|3|4)
-                yol=$(yol_iste "Arşiv dosyasını seçin" dosya) || continue
-                bilgiler=("$yol")
-                if [[ "$secim" == 4 ]]; then
-                    hedef=$(yol_iste "Yeni klasörün yolunu yazın" hedef) || continue
-                    bilgiler+=("$hedef")
-                fi
+                yol=$(yol_iste "arşiv dosyasını seçin" dosya) || continue
+                yollar=("$yol")
                 ;;
-            7) ;;
+            7) yollar=() ;;
             *) break ;;
         esac
-        if ! sonuc=$(calistir "${komutlar[secim]}" "${bilgiler[@]}" 2>&1); then
-            sonuc="İşlem tamamlanamadı. $sonuc"
+        if [[ "$secim" == 4 ]]; then
+            hedef=$(yol_iste "yeni klasörün yolunu yazın" hedef) || continue
+            yollar+=("$hedef")
+        fi
+
+        if ! sonuc=$(calistir "${komutlar[secim]}" "${yollar[@]}" 2>&1); then
+            sonuc="işlem tamamlanamadı. $sonuc"
         fi
         sonucu_goster "$sonuc"
     done
