@@ -1,17 +1,34 @@
 menu_sec() {
-    whiptail --title "CronBack" --menu "Bir işlem seçin" 18 62 8 "$@" 3>&1 1>&2 2>&3
+    if [[ "$kip" == --gui ]]; then
+        zenity --list --title="CronBack" --text="Bir işlem seçin" --width=400 --height=400 \
+            --column="No" --column="İşlem" --print-column=1 "$@"
+    else
+        whiptail --title "CronBack" --menu "Bir işlem seçin" 18 62 8 "$@" 3>&1 1>&2 2>&3
+    fi
 }
 
 yol_iste() {
-    whiptail --title "CronBack" --inputbox "$1" 10 70 "$PWD/" 3>&1 1>&2 2>&3
+    if [[ "$kip" == --tui ]]; then
+        whiptail --title "CronBack" --inputbox "$1" 10 70 "$PWD/" 3>&1 1>&2 2>&3
+        return
+    fi
+    case "$2" in
+        dizin) zenity --file-selection --directory --title="$1" ;;
+        dosya) zenity --file-selection --title="$1" ;;
+        hedef) zenity --entry --title="CronBack" --text="$1" --entry-text="$PWD/geri-yuklenen" ;;
+    esac
 }
 
 sonucu_goster() {
-    whiptail --title "CronBack" --scrolltext --msgbox "$1" 20 75
+    if [[ "$kip" == --gui ]]; then
+        printf '%s\n' "$1" | zenity --text-info --title="CronBack" --width=600 --height=350
+    else
+        whiptail --title "CronBack" --scrolltext --msgbox "$1" 20 75
+    fi
 }
 
 menu() {
-    local secim yol hedef sonuc
+    local kip="$1" secim yol hedef sonuc
     local -a islemler=(
         1 "Yedek al"
         2 "Arşiv içeriğini listele"

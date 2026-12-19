@@ -46,6 +46,7 @@ KARTAL
     echo "  --cron-ekle <dizin>   Her gün 09.00’da bu dizinde rapor oluşturur."
     echo "  --cron-kaldir   Otomatik raporu kaldırır."
     echo "  --tui   Terminal menüsünü açar."
+    echo "  --gui   Grafik menüyü açar."
     log_yaz "Yardım" basarili "Yardım ekranı gösterildi."
 }
 
@@ -137,14 +138,22 @@ calistir() {
 }
 
 komutlari_kontrol_et date cat || exit 1
-if [[ "${1:-}" == --tui ]]; then
+if [[ "${1:-}" == --tui || "${1:-}" == --gui ]]; then
     if [[ $# -ne 1 ]]; then
         log_yaz "Menü" hata "Menü seçeneğini tek başına kullanın."
         exit 1
     fi
-    komutlari_kontrol_et whiptail || exit 1
+    if [[ "$1" == --gui ]]; then
+        komutlari_kontrol_et zenity || exit 1
+        if [[ -z "$DISPLAY" && -z "$WAYLAND_DISPLAY" ]]; then
+            log_yaz "Menü" hata "Grafik oturum bulunamadı. Terminal için --tui kullanın."
+            exit 1
+        fi
+    else
+        komutlari_kontrol_et whiptail || exit 1
+    fi
     source "$proje_dizini/arayuz.sh" || exit 1
-    menu
+    menu "$1"
 else
     calistir "$@"
 fi
