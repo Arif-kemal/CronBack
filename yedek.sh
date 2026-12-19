@@ -8,6 +8,35 @@ ayarlari_oku() {
     yedek_sayisi=${BASH_REMATCH[1]}
 }
 
+eski_yedekleri_sil() {
+    local kaynak="$1" yeni="$2" arsiv kayit i
+    local -a yedekler=()
+
+    # Sadece bu kaynak için otomatik oluşturulan yedekleri say.
+    if [[ -L .cronback-kayit ]] || ! mkdir -p .cronback-kayit ||
+       ! (set -C; printf '%s\n' "$kaynak" > ".cronback-kayit/$yeni"); then
+        log_yaz "Temizlik" hata "Yedek alındı ama kaydı tutulamadı. Eski yedekler korunuyor."
+        return 1
+    fi
+    for arsiv in "${kaynak##*/}"-????-??-??_??????.tar.gz; do
+        kayit=".cronback-kayit/$arsiv"
+        [[ -f "$kayit" && ! -L "$kayit" && "$(< "$kayit")" == "$kaynak" ]] || continue
+        [[ -f "$arsiv" && ! -L "$arsiv" && -f "$arsiv.sha256" && ! -L "$arsiv.sha256" ]] || continue
+        [[ "$arsiv" -nt "$kayit" || "$arsiv.sha256" -nt "$kayit" ]] && continue
+        [[ "$arsiv" != "$yeni" ]] && yedekler+=("$arsiv")
+    done
+
+    # Tarihli adlar eskiden yeniye sıralanır. Yeni yedeğe bir yer ayır.
+    for ((i=0; i<=${#yedekler[@]}-yedek_sayisi; i++)); do
+        arsiv=${yedekler[i]}
+        if ! rm -- "$arsiv" "$arsiv.sha256" ".cronback-kayit/$arsiv"; then
+            log_yaz "Temizlik" hata "Eski yedek silinemedi: $arsiv"
+            return 1
+        fi
+        log_yaz "Temizlik" basarili "Eski yedek silindi: $arsiv"
+    done
+}
+
 yedekle() (
     local kaynak kaynak_adi hedef tarih hedef_dizin ozet_dosyasi
     local gecici gecici_arsiv gecici_ozet sonuc ozet
@@ -85,6 +114,9 @@ yedekle() (
     fi
     echo "Yedek oluşturuldu: $hedef"
     log_yaz "Yedekleme" basarili "Yedek oluşturuldu: $hedef"
+    if [[ -z "${2:-}" ]]; then
+        eski_yedekleri_sil "$kaynak" "$hedef"
+    fi
 )
 
 icerik_goster() {
