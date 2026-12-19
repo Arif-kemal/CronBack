@@ -41,6 +41,8 @@ KARTAL
     echo "  --dogrula <arşiv.tar.gz>   Arşivi kayıtlı SHA-256 özetiyle doğrular."
     echo "  --geri-yukle <arşiv.tar.gz> <hedef-klasör>   Yedeği yeni bir klasöre geri yükler."
     echo "  --rapor <dizin>   Yedek raporunu gösterir ve rapor.txt dosyasına kaydeder."
+    echo "  --cron-ekle <dizin>   Her gün 09.00’da bu dizinde rapor oluşturur."
+    echo "  --cron-kaldir   Otomatik raporu kaldırır."
     log_yaz "Yardım" basarili "Yardım ekranı gösterildi."
 }
 
@@ -100,6 +102,11 @@ case "${1:-}" in
     --rapor)
         shift
         rapor_olustur "$@"
+        ;;
+    --cron-ekle|--cron-kaldir)
+        islem=${1#--cron-}
+        shift
+        cron_ayarla "$islem" "$@"
         ;;
     "")
         log_yaz "Komut seçimi" hata "Komut belirtilmedi. Yardım için --help kullanın."
