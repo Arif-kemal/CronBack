@@ -1,3 +1,13 @@
+ayarlari_oku() {
+    local satir
+    if ! IFS= read -r satir < "$proje_dizini/ayarlar.conf" ||
+       [[ ! "$satir" =~ ^yedek_sayisi=([1-9][0-9]{0,3})$ ]]; then
+        log_yaz "Ayarlar" hata "ayarlar.conf içinde yedek_sayisi 1 ile 9999 arasında olmalı."
+        return 1
+    fi
+    yedek_sayisi=${BASH_REMATCH[1]}
+}
+
 yedekle() (
     local kaynak kaynak_adi hedef tarih hedef_dizin ozet_dosyasi
     local gecici gecici_arsiv gecici_ozet sonuc ozet
@@ -13,6 +23,7 @@ yedekle() (
     kaynak_adi=$(basename -- "$kaynak")
     hedef="${2:-}"
     if [[ -z "$hedef" ]]; then
+        ayarlari_oku || return 1
         if ! tarih=$(date +%Y-%m-%d_%H%M%S); then
             log_yaz "Yedekleme" hata "Yedek adı için tarih alınamadı."
             return 1
