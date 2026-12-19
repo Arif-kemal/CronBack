@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="651.5999999999999" height="522" viewBox="0 0 651.5999999999999 522">
+<rect width="100%" height="100%" fill="#101921" rx="10"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
+<text x="27" y="38" fill="#7ce5c1">CronBack $ ./cronback.sh --yedek-al deneme</text>
+<text x="27" y="62" fill="#e3edf4">Yedek oluşturuldu: deneme-2026-12-20_014539.tar.gz</text>
+<text x="27" y="86" fill="#7ce5c1">CronBack $ ./cronback.sh --icerik deneme-*.tar.gz</text>
+<text x="27" y="110" fill="#e3edf4">deneme/</text>
+<text x="27" y="134" fill="#e3edf4">deneme/cronback-test.txt</text>
+<text x="27" y="158" fill="#7ce5c1">CronBack $ ./cronback.sh --dogrula deneme-*.tar.gz</text>
+<text x="27" y="182" fill="#e3edf4">SHA-256 eşleşti: deneme-2026-12-20_014539.tar.gz</text>
+<text x="27" y="206" fill="#7ce5c1">CronBack $ ./cronback.sh --geri-yukle deneme-*.tar.gz geri</text>
+<text x="27" y="230" fill="#e3edf4">Yedek geri yüklendi: geri</text>
+<text x="27" y="254" fill="#7ce5c1">CronBack $ cat geri/deneme/cronback-test.txt</text>
+<text x="27" y="278" fill="#e3edf4">CronBack yedekleme testi</text>
+<text x="27" y="302" fill="#7ce5c1">CronBack $ ./cronback.sh --rapor .</text>
+<text x="27" y="326" fill="#e3edf4">Yedek raporu</text>
+<text x="27" y="350" fill="#e3edf4">Tarih: 2026-12-20 01:45:39</text>
+<text x="27" y="374" fill="#e3edf4">Dizin: .</text>
+<text x="27" y="398" fill="#e3edf4">deneme-2026-12-20_014539.tar.gz - 185 bayt</text>
+<text x="27" y="422" fill="#e3edf4">Toplam yedek: 1</text>
+<text x="27" y="446" fill="#e3edf4">Toplam boyut: 185 bayt</text>
+<text x="27" y="470" fill="#e3edf4">Kalan disk alanı: 4.9G</text>
+<text x="27" y="494" fill="#7ce5c1">CronBack $ </text>
+</g>
+</svg>

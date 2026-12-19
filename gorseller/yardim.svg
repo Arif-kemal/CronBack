@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="906.5999999999999" height="906" viewBox="0 0 906.5999999999999 906">
+<rect width="100%" height="100%" fill="#101921" rx="10"/>
+<g font-family="DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
+<text x="27" y="38" fill="#7ce5c1">CronBack $ ./cronback.sh --help</text>
+<text x="27" y="62" fill="#92c9f1">                     ___         ___</text>
+<text x="27" y="86" fill="#92c9f1">                   &lt;(###\       /###)&gt;</text>
+<text x="27" y="110" fill="#92c9f1">   ##                \###\     /###/                ##</text>
+<text x="27" y="134" fill="#92c9f1">   ######             \###\___/###/             ######</text>
+<text x="27" y="158" fill="#92c9f1">    ##########         \#########/         ##########</text>
+<text x="27" y="182" fill="#92c9f1">     ##############____/#########\____##############</text>
+<text x="27" y="206" fill="#92c9f1">      #############################################</text>
+<text x="27" y="230" fill="#92c9f1">       ###### ############################# ######</text>
+<text x="27" y="254" fill="#92c9f1">         ####  ###########################  ####</text>
+<text x="27" y="278" fill="#92c9f1">           ##    ########## ### #########    ##</text>
+<text x="27" y="302" fill="#92c9f1">                   #######  ###  #######</text>
+<text x="27" y="326" fill="#92c9f1">                     ####  #####  ####</text>
+<text x="27" y="350" fill="#92c9f1">                       #  #######  #</text>
+<text x="27" y="374" fill="#92c9f1">                          #######</text>
+<text x="27" y="398" fill="#92c9f1">                           #####</text>
+<text x="27" y="422" fill="#92c9f1">                            ###</text>
+<text x="27" y="446" fill="#92c9f1">                             #</text>
+<text x="27" y="470" fill="#e3edf4"></text>
+<text x="27" y="494" fill="#e3edf4">CronBack - Yedekleme ve Geri Yükleme Aracı</text>
+<text x="27" y="518" fill="#e3edf4">Seçilen klasörlerin sıkıştırılmış yedeğini oluşturur ve geri yükler.</text>
+<text x="27" y="542" fill="#e3edf4"></text>
+<text x="27" y="566" fill="#e3edf4">Kullanım: bash cronback.sh &lt;seçenek&gt;</text>
+<text x="27" y="590" fill="#e3edf4"></text>
+<text x="27" y="614" fill="#e3edf4">Seçenekler</text>
+<text x="27" y="638" fill="#e3edf4">  --help   Bu yardım ekranını gösterir</text>
+<text x="27" y="662" fill="#e3edf4">  --icerik &lt;arşiv.tar.gz&gt;   Arşivdeki dosyaları listeler.</text>
+<text x="27" y="686" fill="#e3edf4">  --yedek-al &lt;klasör&gt; [arşiv.tar.gz]   Sıkıştırılmış yedek oluşturur.</text>
+<text x="27" y="710" fill="#e3edf4">  --dogrula &lt;arşiv.tar.gz&gt;   Arşivi kayıtlı SHA-256 özetiyle doğrular.</text>
+<text x="27" y="734" fill="#e3edf4">  --geri-yukle &lt;arşiv.tar.gz&gt; &lt;hedef-klasör&gt;   Yedeği yeni bir klasöre geri yükler.</text>
+<text x="27" y="758" fill="#e3edf4">  --rapor &lt;dizin&gt;   Yedek raporunu gösterir ve rapor.txt dosyasına kaydeder.</text>
+<text x="27" y="782" fill="#e3edf4">  --cron-ekle &lt;dizin&gt;   Her gün 09.00’da bu dizinde rapor oluşturur.</text>
+<text x="27" y="806" fill="#e3edf4">  --cron-kaldir   Otomatik raporu kaldırır.</text>
+<text x="27" y="830" fill="#e3edf4">  --tui   Terminal menüsünü açar.</text>
+<text x="27" y="854" fill="#e3edf4">  --gui   Grafik menüyü açar.</text>
+<text x="27" y="878" fill="#7ce5c1">CronBack $ </text>
+</g>
+</svg>
