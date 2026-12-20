@@ -16,7 +16,7 @@ CronBack'i normal kullanıcı hesabınla çalıştır
 
 Günlük rapor için cron hizmetinin çalışması gerekiyor, durumuna `systemctl is-active cron` ile bakabilirsin
 
-![CronBack yardım ekranı](gorseller/yardim.svg)
+![Pardus 25 üzerinde CronBack yardım ekranı ve çift başlı kartal](gorseller/yardim.webp)
 
 ## İlk yedek
 
