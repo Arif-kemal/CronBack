@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="906.5999999999999" height="906" viewBox="0 0 906.5999999999999 906">
+<svg xmlns="http://www.w3.org/2000/svg" width="865.8" height="858" viewBox="0 0 865.8 858">
 <rect width="100%" height="100%" fill="#101921" rx="10"/>
 <g font-family="DejaVu Sans Mono,monospace" font-size="16" xml:space="preserve">
 <text x="27" y="38" fill="#7ce5c1">CronBack $ ./cronback.sh --help</text>
@@ -20,22 +20,20 @@
 <text x="27" y="422" fill="#92c9f1">                            ###</text>
 <text x="27" y="446" fill="#92c9f1">                             #</text>
 <text x="27" y="470" fill="#e3edf4"></text>
-<text x="27" y="494" fill="#e3edf4">CronBack - Yedekleme ve Geri Yükleme Aracı</text>
-<text x="27" y="518" fill="#e3edf4">Seçilen klasörlerin sıkıştırılmış yedeğini oluşturur ve geri yükler.</text>
-<text x="27" y="542" fill="#e3edf4"></text>
-<text x="27" y="566" fill="#e3edf4">Kullanım: bash cronback.sh &lt;seçenek&gt;</text>
-<text x="27" y="590" fill="#e3edf4"></text>
-<text x="27" y="614" fill="#e3edf4">Seçenekler</text>
-<text x="27" y="638" fill="#e3edf4">  --help   Bu yardım ekranını gösterir</text>
-<text x="27" y="662" fill="#e3edf4">  --icerik &lt;arşiv.tar.gz&gt;   Arşivdeki dosyaları listeler.</text>
-<text x="27" y="686" fill="#e3edf4">  --yedek-al &lt;klasör&gt; [arşiv.tar.gz]   Sıkıştırılmış yedek oluşturur.</text>
-<text x="27" y="710" fill="#e3edf4">  --dogrula &lt;arşiv.tar.gz&gt;   Arşivi kayıtlı SHA-256 özetiyle doğrular.</text>
-<text x="27" y="734" fill="#e3edf4">  --geri-yukle &lt;arşiv.tar.gz&gt; &lt;hedef-klasör&gt;   Yedeği yeni bir klasöre geri yükler.</text>
-<text x="27" y="758" fill="#e3edf4">  --rapor &lt;dizin&gt;   Yedek raporunu gösterir ve rapor.txt dosyasına kaydeder.</text>
-<text x="27" y="782" fill="#e3edf4">  --cron-ekle &lt;dizin&gt;   Her gün 09.00’da bu dizinde rapor oluşturur.</text>
-<text x="27" y="806" fill="#e3edf4">  --cron-kaldir   Otomatik raporu kaldırır.</text>
-<text x="27" y="830" fill="#e3edf4">  --tui   Terminal menüsünü açar.</text>
-<text x="27" y="854" fill="#e3edf4">  --gui   Grafik menüyü açar.</text>
-<text x="27" y="878" fill="#7ce5c1">CronBack $ </text>
+<text x="27" y="494" fill="#e3edf4">CronBack</text>
+<text x="27" y="518" fill="#e3edf4"></text>
+<text x="27" y="542" fill="#e3edf4">kullanım: bash cronback.sh &lt;seçenek&gt;</text>
+<text x="27" y="566" fill="#e3edf4"></text>
+<text x="27" y="590" fill="#e3edf4">  --yedek-al &lt;klasör&gt; [arşiv.tar.gz]        klasörü yedekle</text>
+<text x="27" y="614" fill="#e3edf4">  --icerik &lt;arşiv.tar.gz&gt;                   arşivde ne var</text>
+<text x="27" y="638" fill="#e3edf4">  --dogrula &lt;arşiv.tar.gz&gt;                  yedeğin SHA-256 özetini kontrol et</text>
+<text x="27" y="662" fill="#e3edf4">  --geri-yukle &lt;arşiv.tar.gz&gt; &lt;yeni-klasör&gt; yedeği geri yükle</text>
+<text x="27" y="686" fill="#e3edf4">  --rapor &lt;klasör&gt;                          raporu göster ve rapor.txt'ye yaz</text>
+<text x="27" y="710" fill="#e3edf4">  --cron-ekle &lt;klasör&gt;                      her gün saat 08.00'de rapor oluştur</text>
+<text x="27" y="734" fill="#e3edf4">  --cron-kaldir                             günlük raporu kaldır</text>
+<text x="27" y="758" fill="#e3edf4">  --tui                                     terminal menüsünü aç</text>
+<text x="27" y="782" fill="#e3edf4">  --gui                                     grafik menüyü aç</text>
+<text x="27" y="806" fill="#e3edf4">  --help                                    bu ekranı göster</text>
+<text x="27" y="830" fill="#7ce5c1">CronBack $ </text>
 </g>
 </svg>

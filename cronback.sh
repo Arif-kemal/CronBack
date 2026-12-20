@@ -44,13 +44,13 @@ kullanım: bash cronback.sh <seçenek>
   --dogrula <arşiv.tar.gz>                  yedeğin SHA-256 özetini kontrol et
   --geri-yukle <arşiv.tar.gz> <yeni-klasör> yedeği geri yükle
   --rapor <klasör>                          raporu göster ve rapor.txt'ye yaz
-  --cron-ekle <klasör>                      her gün saat 09.00'da rapor oluştur
+  --cron-ekle <klasör>                      her gün saat 08.00'de rapor oluştur
   --cron-kaldir                             günlük raporu kaldır
   --tui                                     terminal menüsünü aç
   --gui                                     grafik menüyü aç
   --help                                    bu ekranı göster
 YARDIM
-    log_yaz "yardım" basarili "yardım ekranı açıldı"
+    log_yaz "yardım" basarili "yardım ekranını açtım"
 }
 
 log_yaz() {
@@ -68,11 +68,11 @@ log_yaz() {
         return 0
     fi
     if [[ -e cronback.log && ! -w cronback.log ]]; then
-        echo "cronback.log dosyasına yazma izniniz yok" >&2
+        echo "cronback.log dosyasına yazma iznin yok" >&2
         return 0
     fi
     if [[ ! -e cronback.log && ! -w . ]]; then
-        echo "bu klasörde cronback.log oluşturulamıyor" >&2
+        echo "bu klasörde cronback.log dosyasını oluşturamıyorum" >&2
         return 0
     fi
 
@@ -84,7 +84,7 @@ log_yaz() {
         fi
     fi
     if ! tarih=$(date '+%Y-%m-%d %H:%M:%S'); then
-        echo "günlük için tarih alınamadı" >&2
+        echo "günlük için tarihi alamadım" >&2
         return 0
     fi
     # her işlem günlükte tek satır olsun
@@ -101,7 +101,7 @@ komutlari_kontrol_et() {
     local komut
     for komut in "$@"; do
         if ! command -v "$komut" >/dev/null; then
-            log_yaz "komut" hata "$komut komutu bulunamadı"
+            log_yaz "komut" hata "$komut komutunu bulamadım"
             return 1
         fi
     done
@@ -110,7 +110,7 @@ komutlari_kontrol_et() {
 calistir() {
     local secim="$1"
     if [[ -z "$secim" ]]; then
-        log_yaz "komut" hata "bir seçenek yazın. yardım için --help kullanın"
+        log_yaz "komut" hata "bir seçenek yaz, komutları görmek için --help kullan"
         return 1
     fi
     shift
@@ -143,7 +143,7 @@ calistir() {
             cron_ayarla "$secim" "$@"
             ;;
         *)
-            log_yaz "komut" hata "$secim diye bir seçenek yok. yardım için --help kullanın"
+            log_yaz "komut" hata "$secim diye bir seçenek yok, yardım için --help kullan"
             return 1
             ;;
     esac
@@ -152,13 +152,13 @@ calistir() {
 komutlari_kontrol_et date cat || exit 1
 if [[ "$1" == --tui || "$1" == --gui ]]; then
     if (( $# != 1 )); then
-        log_yaz "menü" hata "$1 seçeneğini tek başına kullanın"
+        log_yaz "menü" hata "$1 seçeneğini tek başına kullan"
         exit 1
     fi
     if [[ "$1" == --gui ]]; then
         komutlari_kontrol_et zenity || exit 1
         if [[ -z "$DISPLAY" && -z "$WAYLAND_DISPLAY" ]]; then
-            log_yaz "menü" hata "grafik oturumu yok. menüyü terminalde açmak için --tui kullanın"
+            log_yaz "menü" hata "grafik menüyü açamıyorum, terminalde --tui kullanabilirsin"
             exit 1
         fi
     else

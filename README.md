@@ -1,6 +1,6 @@
 # CronBack
 
-CronBack, bir klasörü tarihli bir `.tar.gz` dosyasına yedekleyen Bash uygulamasıdır. Arşivin içeriğini listeleyebilir, SHA-256 özetini kontrol edebilir ve dosyaları yeni bir klasöre geri yükleyebilirsiniz.
+CronBack ile bir klasörü yedekleyebilir, arşivin içeriğine bakabilir ve dosyalarını geri yükleyebilirsin
 
 ## Pardus için kurulum
 
@@ -12,13 +12,15 @@ cd CronBack
 ./cronback.sh --help
 ```
 
-Komutları normal kullanıcı hesabınızla çalıştırın. Otomatik rapor için cron hizmetinin çalışması gerekir. Durumunu `systemctl is-active cron` ile kontrol edebilirsiniz.
+CronBack'i normal kullanıcı hesabınla çalıştır
+
+Günlük rapor için cron hizmetinin çalışması gerekiyor, durumuna `systemctl is-active cron` ile bakabilirsin
 
 ![CronBack yardım ekranı](gorseller/yardim.svg)
 
 ## İlk yedek
 
-Depodaki `deneme` klasöründe küçük bir metin dosyası var. İlk deneme için proje dizininde şu komutları çalıştırın.
+İlk denemede projeyle gelen `deneme` klasörünü yedekleyelim
 
 ```bash
 ./cronback.sh --yedek-al deneme
@@ -29,52 +31,70 @@ cat geri/deneme/cronback-test.txt
 ./cronback.sh --rapor .
 ```
 
-`deneme-*.tar.gz` tek bir arşivle eşleşmelidir. Birden fazla yedek varsa istediğiniz dosyanın tam adını yazın. Geri yüklerken henüz var olmayan bir hedef klasör seçin.
+`deneme-*.tar.gz` tek bir arşivle eşleşmeli, birden fazla yedek varsa dosyanın tam adını yaz
+
+Geri yüklerken henüz oluşturmadığın bir klasör adı seç
 
 ![Terminalde yedekleme, doğrulama, geri yükleme ve rapor](gorseller/yedek.svg)
 
 ## Yedekler nereye kaydedilir?
 
-- Otomatik ad verilen arşiv ve yanındaki `.sha256` dosyası komutu çalıştırdığınız dizine kaydedilir. Bu dizin, yedeklediğiniz klasörün dışında olmalıdır.
-- [ayarlar.conf](ayarlar.conf) içindeki `yedek_sayisi=5`, her kaynak klasör için son beş otomatik yedeği tutar. Değeri 1 ile 9999 arasında seçebilirsiniz.
-- Yeni yedek kaydedilince sınırı aşan eski arşivler ve özetleri silinir. CronBack hangi arşivin hangi kaynaktan geldiğini aynı dizindeki `.cronback-kayit/` klasöründen takip eder.
-- Özel ad vermek için `./cronback.sh --yedek-al deneme proje.tar.gz` kullanın. Özel ad verdiğiniz arşivler otomatik temizliğe girmez.
-- `--dogrula` arşivin güncel özetiyle kayıtlı özeti karşılaştırır. Geri yüklemeden önce bu komutu ayrıca çalıştırın.
+- Arşiv ve özeti çalıştığın klasöre kaydedilir, yedeğini aldığın klasörün dışında olman gerekiyor
+- [ayarlar.conf](ayarlar.conf) dosyasındaki `yedek_sayisi=5` her kaynak klasör için son beş otomatik yedeği tutar, bu değer 1 ile 9999 arasında olabilir
+- Aynı klasörün altıncı otomatik yedeğini aldığında CronBack en eski yedeği ve özetini siler, silinen dosyanın adını ekranda gösterir
+- Yedeğe kendin ad vermek istersen `./cronback.sh --yedek-al deneme proje.tar.gz` yazabilirsin, bu yedek otomatik temizliğe girmez
+- Geri yüklemeden önce `--dogrula` ile arşivin SHA-256 özetini kayıtlı değerle karşılaştırabilirsin
+
+CronBack hangi yedeğin hangi klasöre ait olduğunu `.cronback-kayit/` içindeki kayıtlardan takip eder
 
 ## Menüler
 
 | Kip | Başlatma | Kullanım |
 | --- | --- | --- |
-| Komut satırı | `./cronback.sh --help` | Seçenekleri gösterir. İşlemler pencere açmadan çalışır. |
-| Terminal | `./cronback.sh --tui` | Ok tuşlarıyla işlemi seçin, Enter ile onaylayın ve yolu yazın. |
-| Grafik | `./cronback.sh --gui` | Masaüstünde işlemi seçip Tamam'a basın. Açılan pencereden klasörü veya arşivi seçin. |
+| Komut satırı | `./cronback.sh --help` | Komutları penceresiz çalıştırabilirsin |
+| Terminal | `./cronback.sh --tui` | Ok tuşlarıyla işlemi seç, Enter ile onayla ve yolu yaz |
+| Grafik | `./cronback.sh --gui` | İşlemi seçip Tamam'a bas, ardından klasörü veya arşivi seç |
 
-Her iki menüde de **Yedek al** ile `deneme` klasörünü seçebilirsiniz. Ardından **Yedeği doğrula** ile oluşan arşivi seçin. **Geri yükle** seçeneğinde yeni klasörün yolunu yazın. Menüdeki işlemler de komut satırındaki `calistir` fonksiyonuna gider.
+İki menüde de **yedekle** ile `deneme` klasörünü seçebilirsin
+
+**arşivde ne var**, **yedek doğru mu?** ve **geri yükle** için `.tar.gz` ile biten dosyayı seç
+
+CronBack doğrulama sırasında yanındaki `.sha256` dosyasını kendisi bulur
+
+Geri yüklerken yeni bir klasör adı yaz
 
 ## Rapor ve günlük
 
-`./cronback.sh --rapor .` bulunduğunuz dizindeki `.tar.gz` dosyalarını, boyutlarını ve kalan disk alanını gösterir. Son rapor `rapor.txt` dosyasına, tarihli işlem ve hata kayıtları `cronback.log` dosyasına yazılır.
+`./cronback.sh --rapor .` ile bulunduğun klasördeki `.tar.gz` dosyalarını, boyutlarını ve kalan disk alanını görebilirsin
 
-Günlük raporu kurmak ve kaydı görmek için aşağıdaki komutları kullanın.
+Son rapor `rapor.txt` dosyasında, tarihli işlemler ve hatalar `cronback.log` dosyasında tutulur
+
+Günlük raporu ekleyip kaydı kontrol edelim
 
 ```bash
 ./cronback.sh --cron-ekle .
 crontab -l
 ```
 
-Her gün saat 09.00'da seçilen dizinde rapor oluşturulur. Aynı komutu başka bir dizinle çalıştırırsanız görev güncellenir. Görevi kaldırmak için `./cronback.sh --cron-kaldir` komutunu kullanın.
+CronBack her gün saat 08.00'de seçtiğin klasörün raporunu hazırlar
+
+Eski görevi 09.00'a ayarladıysan aynı klasör için **günlük rapor ekle** seçeneğini tekrar kullan
+
+Saat güncellenir ve tek görev kalır
+
+Görevi kaldırmak için `./cronback.sh --cron-kaldir` komutunu kullan
 
 ## Zorunlu özellikler
 
 | No | Özellik | Dosya ve satır | Uygulama |
 | --- | --- | --- | --- |
-| 1 | Üç çalışma kipi | [cronback.sh 96–159](cronback.sh#L96-L159), [arayuz.sh 1–68](arayuz.sh#L1-L68) | CLI, Whiptail ve Zenity aynı işlevleri çağırır. |
-| 2 | Cron ile zamanlama | [rapor.sh 67–105](rapor.sh#L67-L105) | Günlük rapor görevini ekler ve kaldırır. |
-| 3 | Günlük | [cronback.sh 53–84](cronback.sh#L53-L84) | Tarihli kayıtları `>>` ve `2>>` ile yazar. |
-| 4 | Fonksiyonlar | [yedek.sh 40–220](yedek.sh#L40-L220) | Yedekleme, listeleme, doğrulama ve geri yükleme ayrı fonksiyonlardır. |
-| 5 | Koşul ve döngü | [arayuz.sh 45–67](arayuz.sh#L45-L67), [rapor.sh 27–39](rapor.sh#L27-L39) | Menüde `while`, `case`, `if` ve raporda `for` kullanılır. |
-| 6 | Dizi | [rapor.sh 24–41](rapor.sh#L24-L41) | Arşivleri ve rapor satırlarını dizilerde tutar. |
-| 7 | Pipe zinciri | [rapor.sh 19](rapor.sh#L19) | `df`, `tail` ve `grep` ile kalan alanı alır. |
-| 8 | Düzenli ifade | [rapor.sh 19](rapor.sh#L19) | `grep -oE` ile son sütundaki değeri seçer. |
-| 9 | Ayarlar | [ayarlar.conf 1](ayarlar.conf#L1), [yedek.sh 1–9](yedek.sh#L1-L9) | Saklanacak yedek sayısını okur. |
-| 10 | Hata kontrolü | [cronback.sh 86–139](cronback.sh#L86-L139), [yedek.sh 40–100](yedek.sh#L40-L100) | Eksik komut, yanlış girdi, izin ve arşivleme hatalarını kontrol eder. |
+| 1 | Üç çalışma kipi | [cronback.sh 110–171](cronback.sh#L110-L171), [arayuz.sh 1–78](arayuz.sh#L1-L78) | CLI, Whiptail ve Zenity aynı işlevleri çağırır |
+| 2 | Cron ile zamanlama | [rapor.sh 69–126](rapor.sh#L69-L126) | Günlük rapor görevini ekler ve kaldırır |
+| 3 | Günlük | [cronback.sh 56–98](cronback.sh#L56-L98) | Tarihli kayıtları `>>` ve `2>>` ile yazar |
+| 4 | Fonksiyonlar | [yedek.sh 69–263](yedek.sh#L69-L263) | Yedekleme, listeleme, doğrulama ve geri yükleme ayrı fonksiyonlardır |
+| 5 | Koşul ve döngü | [arayuz.sh 53–77](arayuz.sh#L53-L77), [rapor.sh 28–40](rapor.sh#L28-L40) | Menüde `while`, `case`, `if` ve raporda `for` kullanılır |
+| 6 | Dizi | [rapor.sh 24–45](rapor.sh#L24-L45) | Arşivleri ve rapor satırlarını dizilerde tutar |
+| 7 | Pipe zinciri | [rapor.sh 19](rapor.sh#L19) | `df`, `tail` ve `grep` ile kalan alanı alır |
+| 8 | Düzenli ifade | [rapor.sh 19](rapor.sh#L19) | `grep -oE` ile son sütundaki değeri seçer |
+| 9 | Ayarlar | [ayarlar.conf 1](ayarlar.conf#L1), [yedek.sh 1–12](yedek.sh#L1-L12) | Saklanacak yedek sayısını okur |
+| 10 | Hata kontrolü | [cronback.sh 100–150](cronback.sh#L100-L150), [yedek.sh 69–149](yedek.sh#L69-L149) | Eksik komut, yanlış girdi, izin ve arşivleme hatalarını kontrol eder |
