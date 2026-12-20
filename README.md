@@ -2,6 +2,8 @@
 
 CronBack ile bir klasörü yedekleyebilir, arşivin içeriğine bakabilir ve dosyalarını geri yükleyebilirsin
 
+CronBack'i Pardus'ta nasıl kurduğumu ve kullandığımı [bu videoda](https://youtu.be/Bj872c5w6pI) sesli olarak anlattım
+
 ## Pardus için kurulum
 
 ```bash
